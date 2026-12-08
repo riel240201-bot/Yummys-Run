@@ -9,20 +9,10 @@
 <meta name="apple-mobile-web-app-title" content="Yummys Run">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Yummys Run - lari bareng Bu Bidan, kumpulkan produk Almom &amp; Yummys dan voucher!">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-180.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>body{margin:0}html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-/* ---------- Yummys Run PWA loading splash ---------- */
-#loadingScreen{position:absolute;inset:0;z-index:1000;background:#2389df;display:flex;align-items:stretch;justify-content:center;overflow:hidden;opacity:1;transition:opacity .45s ease}
-#loadingScreen img{width:100%;height:100%;object-fit:cover;display:block}
-#loadingScreen .loading-track{position:absolute;left:19%;right:19%;bottom:3.2%;height:12px;border:2px solid #fff;border-radius:999px;background:#18234f;box-shadow:0 3px 0 rgba(20,25,60,.7);overflow:hidden}
-#loadingScreen .loading-fill{height:100%;width:35%;border-radius:999px;background:repeating-linear-gradient(120deg,#ffcf4a 0 14px,#ffdf78 14px 25px);animation:splashLoad 1.35s ease-in-out infinite alternate}
-#loadingScreen.hide{opacity:0;pointer-events:none}
-@keyframes splashLoad{from{width:18%}to{width:96%}}
-@media(prefers-reduced-motion:reduce){#loadingScreen .loading-fill{animation:none;width:75%}}
-
-</style>
+<style>body{margin:0}html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <meta charset="utf-8">
 <title>Yummys Run</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -199,17 +189,24 @@ button{font:inherit}
 #toast{position:absolute;left:50%;top:53cqh;transform:translateX(-50%);font:400 2.4cqw var(--pixel);background:var(--ink);color:var(--gold);border:.4cqw solid var(--gold);padding:1.6cqw 2.4cqw;white-space:nowrap;z-index:7;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion: reduce){.blink,.logo i,.mbtn.play,.badge,.floaty,.buy.confirm,#hi.new{animation:none}}
+/* ---------- loading splash ---------- */
+#loadingScreen{position:absolute;inset:0;z-index:1000;background:#2389df;overflow:hidden;opacity:1;transition:opacity .45s ease}
+#loadingScreen img{width:100%;height:100%;object-fit:cover;display:block}
+#loadingScreen .loading-track{position:absolute;left:19%;right:19%;bottom:3.2%;height:1.6cqh;border:.5cqw solid #fff;border-radius:999px;background:#18234f;box-shadow:0 .6cqw 0 rgba(20,25,60,.7);overflow:hidden}
+#loadingScreen .loading-fill{height:100%;width:35%;border-radius:999px;background:repeating-linear-gradient(120deg,#ffcf4a 0 14px,#ffdf78 14px 25px);animation:splashLoad 1.35s ease-in-out infinite alternate}
+#loadingScreen.hide{opacity:0;pointer-events:none}
+@keyframes splashLoad{from{width:18%}to{width:96%}}
+@media(prefers-reduced-motion:reduce){#loadingScreen .loading-fill{animation:none;width:75%}}
 </style>
 </head>
 <body>
 
 
-<div id="wrap" aria-label="Game Yummys Run">\n
-  <div id="loadingScreen" aria-label="Memuat Yummys Run" role="status">
-    <img src="img/loading-screen.png" alt="Yummys Run bersama Bu Bidan">
+<div id="wrap" aria-label="Game Yummys Run">
+  <div id="loadingScreen" role="status" aria-label="Memuat Yummys Run">
+    <img src="img/loading-screen.jpg" alt="Yummys Run bersama Bu Bidan">
     <div class="loading-track" aria-hidden="true"><div class="loading-fill"></div></div>
   </div>
-
   <canvas id="game" width="540" height="960"></canvas>
   <div class="hud playing-only"><div class="brand">Yummys Run</div><div id="score">00000</div><div id="hi">REKOR 00000</div><div id="tgt" hidden></div><div id="vch">VOUCHER 0</div><div id="lvl">SPEED 1</div></div>
   <div id="gear" class="playing-only"></div>
@@ -402,23 +399,18 @@ function tuguJogja(x){
   for(let i=0;i<20;i++){const w=Math.max(2,Math.round(13-i*.6));P(cx-w/2,130-i,w,1,i%3?'#e8b83a':'#b8862a');}
 }
 function thick(x0,y0,x1,y1,w,c){const n=Math.ceil(Math.hypot(x1-x0,y1-y0));for(let i=0;i<=n;i++){const k=i/n;P(x0+(x1-x0)*k-w/2,y0+(y1-y0)*k-w/2,w,w,c);}}
-// Lampu kota digambar pada layer latar, sebelum landmark agar tidak menutupi monumen.
+// Lampu kota: digambar di lapisan latar (ikut gelap-terang), cahayanya menyala saat malam.
 function cityLamp(x,night){
   P(x+3,190,3,46,'#202b49');P(x+2,190,2,44,'#354568');
   P(x-3,187,13,3,'#202b49');P(x-2,184,11,3,'#354568');
   P(x+1,181,5,3,night>.05?'#ffdf8a':'#77829d');P(x+2,180,3,1,night>.05?'#fff2bd':'#a1abc1');
   P(x-1,234,11,2,'#202b49');P(x-3,236,15,2,'#202b49');
 }
-// Landmark Surabaya memakai ilustrasi PNG Patung Sura dan Baya yang disediakan.
-const suraBayaImg=new Image();
-suraBayaImg.src='img/sura-baya.png';
-function suraBaya(x,t){
+// Surabaya: ilustrasi Patung Sura & Baya (img/sura-baya.png, 3x ukuran tampil)
+const suraBayaImg=new Image();suraBayaImg.src='img/sura-baya.png';
+function suraBaya(x){
   if(!suraBayaImg.complete||!suraBayaImg.naturalWidth)return;
-  const w=82,h=123;
-  const oldSmoothing=g.imageSmoothingEnabled;
-  g.imageSmoothingEnabled=false;
-  g.drawImage(suraBayaImg,Math.round(x+3),110,w,h);
-  g.imageSmoothingEnabled=oldSmoothing;
+  g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(suraBayaImg,Math.round(x+3),110,82,123);g.restore();
 }
 function pura(x){
   for(const [gx,dir] of [[x-10,1],[x+112,-1]]){
@@ -554,7 +546,7 @@ const has=id=>save.eq.includes(id);
 // h = drawn height, ax = horizontal anchor, hx/ht = head centre x / hijab top (fractions of the image)
 const FR=[
   {src:'spr/f0',ax:.508,hx:.539,ht:.008,h:88,p:[-1,1]},{src:'spr/f1',ax:.579,hx:.616,ht:.008,h:88,p:[-8,-2]},
-  {src:'spr/f2',ax:.497,hx:.525,ht:.008,h:88,p:[-6,0]},{src:'spr/bidan-run',ax:.452,hx:.537,ht:.008,h:88,p:[1,1]},
+  {src:'spr/f2',ax:.497,hx:.525,ht:.008,h:88,p:[-6,0]},{src:'spr/f3',ax:.452,hx:.537,ht:.008,h:88,p:[1,1]},
   {src:'spr/f4',ax:.46,hx:.513,ht:.025,h:57.5,p:[0,2]},
 ].map(f=>{const a=new Image(),b=new Image();a.src=f.src+'.png';b.src=f.src+'p.png';return Object.assign(f,{im:a,pink:b});});
 const WALK=[0,1,2,1];
@@ -590,13 +582,8 @@ function drawPlayer(x,y){
     const s=.9+.1*k;sprite(FR[4],x+4,y+1,k,0,s,s,1,t);
   } else {
     let f;
-    if(state==='run'&&!air){
-      // Six-frame run cycle: alternate the supplied white-uniform walking poses
-      // with the custom white-uniform running pose so the character never freezes.
-      const RUN=[0,1,2,3,2,1];
-      f=FR[RUN[Math.floor(t*10)%RUN.length]];
-    } else if(air)f=FR[3];
-    else f=FR[WALK[Math.floor(t*7)%4]];
+    if(state!=='run'&&state!=='over')f=FR[WALK[Math.floor(t*7)%4]];
+    else if(air)f=FR[3];else f=FR[WALK[Math.floor(t*7)%4]];
     let sx=1,sy=1;
     if(squashT>0){const s=squashT/.14;sy=1-.12*s;sx=1+.1*s;}
     else if(stretchT>0){const s=stretchT/.16;sy=1+.09*s;sx=1-.07*s;}
@@ -869,27 +856,22 @@ function render(){
   const litW=[];
   for(const b of sky){for(const off of [0,320]){const x=Math.round(b.x+off-((d*.2)%320));if(x>W||x+b.w<0)continue;const top=232-b.h;P(x,top,b.w,b.h,b.c?b1:b0);
     let n=0;for(let wy=top+4;wy<228;wy+=6)for(let wx=x+3;wx<x+b.w-3;wx+=5){P(wx,wy,2,3,wc);if(((b.lit+n++*37)%7)<2)litW.push(wx,wy);}}}
-  // Sepasang lampu untuk setiap landmark/kota. Posisi dijaga di luar siluet monumen.
-  const cityLampXs=[];
-  for(const l of LM){const x=Math.round((((l.x-d*.5+220)%LOOP_L)+LOOP_L)%LOOP_L-220);if(x>W+20||x<-200)continue;
-    for(const lx of [x-34,x+166]){if(lx>-20&&lx<W+20){cityLamp(lx,D.night);cityLampXs.push(lx);}}
-  }
-  // Monumen dirender di atas lampu sehingga tidak pernah tertutup tiang/cahaya.
-  for(const l of LM){const x=Math.round((((l.x-d*.5+220)%LOOP_L)+LOOP_L)%LOOP_L-220);if(x>W+20||x<-200)continue;l.f(x,t);}
+  const lmX=[];for(const l of LM){const x=Math.round((((l.x-d*.5+220)%LOOP_L)+LOOP_L)%LOOP_L-220);if(x>W+20||x<-200)continue;lmX.push([l,x]);}
+  const lampXs=[];for(const [,x] of lmX)for(const lx of [x-34,x+166])if(lx>-20&&lx<W+20){cityLamp(lx,D.night);lampXs.push(lx);}
+  sctx.globalCompositeOperation='source-atop';sctx.fillStyle=D.tint;sctx.fillRect(-4,0,W+8,H);sctx.globalCompositeOperation='source-over';
+  if(D.night>.05){sctx.fillStyle='rgba(255,214,110,'+(D.night*.95).toFixed(2)+')';for(let i=0;i<litW.length;i+=2)sctx.fillRect(litW[i],litW[i+1],2,3);
+    sctx.save();sctx.globalAlpha=D.night*.32;sctx.fillStyle='#ffd878';for(const lx of lampXs){sctx.fillRect(lx-3,177,9,9);sctx.fillRect(lx-6,180,15,3);}sctx.restore();}
+  // tugu/monumen digambar SETELAH tint: tetap terang penuh di pagi, petang, maupun malam
+  for(const [l,x] of lmX)l.f(x,t);
+  g=main;main.drawImage(scene,-sx0,0,W,H);
+  // pagar & semak: lapisan kedua, ikut gelap saat malam
+  g=sctx;sctx.setTransform(1,0,0,1,0,0);sctx.clearRect(0,0,540,960);sctx.setTransform(3,0,0,3,0,0);
   for(const b of bushes){for(const off of [0,240]){const cx=Math.round(b.x+off-((d*.85)%240));if(cx<-20||cx>W+20)continue;
     for(let dy=-b.r;dy<=0;dy++){const w=Math.round(Math.sqrt(b.r*b.r-dy*dy)*2);P(cx-w/2,236+dy,w,1,dy<-b.r+3?'#62c04a':'#3f9e3a');}}}
   P(-4,236,W+8,4,'#3f9e3a');
   const fo=Math.round((d*.85)%6);P(-4,224,W+8,2,'#fbfaff');P(-4,231,W+8,2,'#e6e3ef');
   for(let x=-fo;x<W+6;x+=6){P(x,224,2,16,'#fbfaff');P(x+1,226,1,14,'#cfcbe0');}
   sctx.globalCompositeOperation='source-atop';sctx.fillStyle=D.tint;sctx.fillRect(-4,0,W+8,H);sctx.globalCompositeOperation='source-over';
-  if(D.night>.05){
-    sctx.fillStyle='rgba(255,214,110,'+(D.night*.95).toFixed(2)+')';
-    for(let i=0;i<litW.length;i+=2)sctx.fillRect(litW[i],litW[i+1],2,3);
-    // Halo kuning hangat hanya menyala malam hari; tetap di luar siluet monumen.
-    sctx.save();sctx.globalAlpha=D.night*.32;sctx.fillStyle='#ffd878';
-    for(const lx of cityLampXs){sctx.fillRect(lx-3,177,9,9);sctx.fillRect(lx-6,180,15,3);}
-    sctx.restore();
-  }
   g=main;
   main.drawImage(scene,-sx0,0,W,H);
   // sidewalk
@@ -1045,6 +1027,11 @@ $('mTicket').innerHTML=svgIcon('ticket');$('sTicket').innerHTML=svgIcon('ticket'
   $('menu').appendChild(im);
 });
 refreshMenu();
+// splash hilang setelah aset siap (maks 9 detik)
+(()=>{const sp=$('loadingScreen');if(!sp)return;let done=false;
+  const hide=()=>{if(done)return;done=true;sp.classList.add('hide');setTimeout(()=>sp.remove(),500);};
+  if(document.readyState==='complete')setTimeout(hide,1200);else addEventListener('load',()=>setTimeout(hide,1200),{once:true});
+  setTimeout(hide,9000);})();
 
 // ---------- input ----------
 let unlocked=false;
@@ -1094,22 +1081,5 @@ $('mute').addEventListener('click',()=>{muted=!muted;if(muted)bgm.pause();else i
 </script>
 
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
-
-<script>
-(function(){
-  const splash=document.getElementById('loadingScreen');
-  if(!splash)return;
-  let hidden=false;
-  function hideSplash(){
-    if(hidden)return;hidden=true;
-    splash.classList.add('hide');
-    setTimeout(()=>splash.remove(),500);
-  }
-  if(document.readyState==='complete')setTimeout(hideSplash,1200);
-  else window.addEventListener('load',()=>setTimeout(hideSplash,1200),{once:true});
-  // Safety fallback for slow or interrupted network requests.
-  setTimeout(hideSplash,9000);
-})();
-</script>
-\n</body>
+</body>
 </html>
