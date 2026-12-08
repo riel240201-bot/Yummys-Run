@@ -590,8 +590,12 @@ function drawPlayer(x,y){
     const s=.9+.1*k;sprite(FR[4],x+4,y+1,k,0,s,s,1,t);
   } else {
     let f;
-    if(state==='run')f=FR[3];
-    else if(air)f=FR[3];
+    if(state==='run'&&!air){
+      // Six-frame run cycle: alternate the supplied white-uniform walking poses
+      // with the custom white-uniform running pose so the character never freezes.
+      const RUN=[0,1,2,3,2,1];
+      f=FR[RUN[Math.floor(t*10)%RUN.length]];
+    } else if(air)f=FR[3];
     else f=FR[WALK[Math.floor(t*7)%4]];
     let sx=1,sy=1;
     if(squashT>0){const s=squashT/.14;sy=1-.12*s;sx=1+.1*s;}
