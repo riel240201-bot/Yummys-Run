@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#1a2142">
+<meta name="theme-color" content="#2389df">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Yummys Run">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Yummys Run - lari bareng Bu Bidan, kumpulkan produk Almom &amp; Yummys dan voucher!">
-<link rel="icon" href="icon-180.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>body{margin:0}html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<style>body{margin:0}html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ---------- Yummys Run PWA loading splash ---------- */
+#loadingScreen{position:absolute;inset:0;z-index:1000;background:#2389df;display:flex;align-items:stretch;justify-content:center;overflow:hidden;opacity:1;transition:opacity .45s ease}
+#loadingScreen img{width:100%;height:100%;object-fit:cover;display:block}
+#loadingScreen .loading-track{position:absolute;left:19%;right:19%;bottom:3.2%;height:12px;border:2px solid #fff;border-radius:999px;background:#18234f;box-shadow:0 3px 0 rgba(20,25,60,.7);overflow:hidden}
+#loadingScreen .loading-fill{height:100%;width:35%;border-radius:999px;background:repeating-linear-gradient(120deg,#ffcf4a 0 14px,#ffdf78 14px 25px);animation:splashLoad 1.35s ease-in-out infinite alternate}
+#loadingScreen.hide{opacity:0;pointer-events:none}
+@keyframes splashLoad{from{width:18%}to{width:96%}}
+@media(prefers-reduced-motion:reduce){#loadingScreen .loading-fill{animation:none;width:75%}}
+
+</style>
 <meta charset="utf-8">
 <title>Yummys Run</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,7 +204,12 @@ button{font:inherit}
 <body>
 
 
-<div id="wrap" aria-label="Game Yummys Run">
+<div id="wrap" aria-label="Game Yummys Run">\n
+  <div id="loadingScreen" aria-label="Memuat Yummys Run" role="status">
+    <img src="img/loading-screen.png" alt="Yummys Run bersama Bu Bidan">
+    <div class="loading-track" aria-hidden="true"><div class="loading-fill"></div></div>
+  </div>
+
   <canvas id="game" width="540" height="960"></canvas>
   <div class="hud playing-only"><div class="brand">Yummys Run</div><div id="score">00000</div><div id="hi">REKOR 00000</div><div id="tgt" hidden></div><div id="vch">VOUCHER 0</div><div id="lvl">SPEED 1</div></div>
   <div id="gear" class="playing-only"></div>
@@ -1075,5 +1090,22 @@ $('mute').addEventListener('click',()=>{muted=!muted;if(muted)bgm.pause();else i
 </script>
 
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
-</body>
+
+<script>
+(function(){
+  const splash=document.getElementById('loadingScreen');
+  if(!splash)return;
+  let hidden=false;
+  function hideSplash(){
+    if(hidden)return;hidden=true;
+    splash.classList.add('hide');
+    setTimeout(()=>splash.remove(),500);
+  }
+  if(document.readyState==='complete')setTimeout(hideSplash,1200);
+  else window.addEventListener('load',()=>setTimeout(hideSplash,1200),{once:true});
+  // Safety fallback for slow or interrupted network requests.
+  setTimeout(hideSplash,9000);
+})();
+</script>
+\n</body>
 </html>
