@@ -539,7 +539,7 @@ const has=id=>save.eq.includes(id);
 // h = drawn height, ax = horizontal anchor, hx/ht = head centre x / hijab top (fractions of the image)
 const FR=[
   {src:'spr/f0',ax:.508,hx:.539,ht:.008,h:88,p:[-1,1]},{src:'spr/f1',ax:.579,hx:.616,ht:.008,h:88,p:[-8,-2]},
-  {src:'spr/f2',ax:.497,hx:.525,ht:.008,h:88,p:[-6,0]},{src:'spr/f3',ax:.452,hx:.537,ht:.008,h:88,p:[1,1]},
+  {src:'spr/f2',ax:.497,hx:.525,ht:.008,h:88,p:[-6,0]},{src:'spr/bidan-run',ax:.452,hx:.537,ht:.008,h:88,p:[1,1]},
   {src:'spr/f4',ax:.46,hx:.513,ht:.025,h:57.5,p:[0,2]},
 ].map(f=>{const a=new Image(),b=new Image();a.src=f.src+'.png';b.src=f.src+'p.png';return Object.assign(f,{im:a,pink:b});});
 const WALK=[0,1,2,1];
@@ -575,8 +575,9 @@ function drawPlayer(x,y){
     const s=.9+.1*k;sprite(FR[4],x+4,y+1,k,0,s,s,1,t);
   } else {
     let f;
-    if(state!=='run'&&state!=='over')f=FR[WALK[Math.floor(t*7)%4]];
-    else if(air)f=FR[3];else f=FR[WALK[Math.floor(t*7)%4]];
+    if(state==='run')f=FR[3];
+    else if(air)f=FR[3];
+    else f=FR[WALK[Math.floor(t*7)%4]];
     let sx=1,sy=1;
     if(squashT>0){const s=squashT/.14;sy=1-.12*s;sx=1+.1*s;}
     else if(stretchT>0){const s=stretchT/.16;sy=1+.09*s;sx=1-.07*s;}

@@ -1,6 +1,6 @@
-const CACHE='yummys-run-v5'; // naikkan nomor ini setiap kali game diperbarui
+const CACHE='yummys-run-v6'; // naikkan nomor ini setiap kali game diperbarui
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png',
-  'spr/f0.png','spr/f1.png','spr/f2.png','spr/f3.png','spr/f4.png',
+  'spr/f0.png','spr/f1.png','spr/f2.png','spr/f3.png','spr/f4.png','spr/bidan-run.png',
   'spr/f0p.png','spr/f1p.png','spr/f2p.png','spr/f3p.png','spr/f4p.png',
   'prod/p0.png','prod/p1.png','prod/p2.png','prod/p3.png','prod/p4.png','prod/p5.png','audio/bgm.mp3','img/sura-baya.png'];
 
